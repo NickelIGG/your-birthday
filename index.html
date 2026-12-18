@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday!</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =================================
+         PAGE 1 — SNOWY MEADOW
+    ================================== -->
+
+    <section class="page snow-page" id="page1">
+<!-- СЛОЙ СНЕГА И ЗВЁЗД -->
+<div class="winter-effects" id="winterEffects"></div>
+<div class="snow-content">
+
+    <h1>Happy Birthday to you!</h1>
+
+    <div class="moths-wrap">
+
+        <img
+            src="assets/images/moths.png"
+            alt="Две мольки с хлопушками"
+            class="moths"
+        >
+
+        <!-- Здесь будут появляться частицы конфетти -->
+        <div class="confetti-layer" id="confettiLayer"></div>
+
+    </div>
+
+</div>
+
+            <!-- ПРАЗДНИЧНЫЙ ЭФФЕКТ БУДЕМ ДОБАВЛЯТЬ ЗДЕСЬ -->
+
+        </div>
+
+        <button class="sound-button" id="soundButton">
+            🔇
+        </button>
+
+        <audio id="birthdayMusic" loop>
+            <source src="assets/audio/melody.mp3" type="audio/mpeg">
+        </audio>
+
+        <div class="scroll-hint">↓</div>
+
+    </section>
+
+
+    <!-- =================================
+         PAGE 2 — MEMORY MAP
+    ================================== -->
+
+    <section class="page sea-page" id="page2">
+
+        <h2>Our memories</h2>
+
+        <div class="memory-map">
+
+            <!-- MEMORY 1 -->
+
+            <button class="memory-card"
+                    data-wish="Meeting you back then was a happy stroke of luck for me. You make me more cheerful, and I truly value the time I spend with you!">
+
+                <!-- ЗАМЕНИ memory1.jpg НА ИМЯ СВОЕГО ФОТО -->
+                <img src="assets/images/memories/memory1.jpg"
+                     alt="Наше первое воспоминание">
+
+                <span>Memory 1</span>
+            </button>
+
+
+            <!-- MEMORY 2 -->
+
+            <button class="memory-card"
+                    data-wish="You are an incredibly kind and sensitive friend that I have. I know you well and I want to wish you success in all your endeavors! May every day make you truly happy.">
+
+                <!-- ЗАМЕНИ memory2.jpg НА ИМЯ СВОЕГО ФОТО -->
+                <img src="assets/images/memories/memory2.jpg"
+                     alt="Наше второе воспоминание">
+
+                <span>Memory 2</span>
+            </button>
+
+
+            <!-- MEMORY 3 -->
+
+            <button class="memory-card"
+                    data-wish="I wish for you to acquire everything you have ever wanted in your life, and to never lose it. Happy Birthday to you, my Sly Fox!">
+
+                <!-- ЗАМЕНИ memory3.jpg НА ИМЯ СВОЕГО ФОТО -->
+                <img src="assets/images/memories/memory3.jpg"
+                     alt="Наше третье воспоминание">
+
+                <span>Memory 3</span>
+            </button>
+
+        </div>
+
+        <!-- ОКНО, В КОТОРОМ БУДЕТ ОТКРЫВАТЬСЯ ФОТОГРАФИЯ -->
+
+        <div class="memory-overlay" id="memoryOverlay">
+
+            <div class="memory-window">
+
+                <button class="close-button" id="closeMemory">
+                    ×
+                </button>
+
+                <img id="openedPhoto" src="" alt="Воспоминание">
+
+                <!--
+                    ПОЖЕЛАНИЕ ПОДСТАВЛЯЕТСЯ ИЗ data-wish
+                    В КНОПКЕ СООТВЕТСТВУЮЩЕГО ВОСПОМИНАНИЯ.
+                -->
+
+                <p id="openedWish"></p>
+
+            </div>
+
+        </div>
+
+        <div class="scroll-hint">↓</div>
+
+    </section>
+
+
+    <!-- =================================
+         PAGE 3 — LITTLE PRINCE
+    ================================== -->
+
+    <!-- ТРЕТЬЯ СТРАНИЦА — САД РОЗ -->
+<section class="page garden-page" id="page3">
+
+    <div class="final-content">
+
+    <h1>A little wish for you</h1>
+
+    <div class="final-message">
+
+        <p>
+            Somewhere among the stars, there is a little world
+            that belongs only to you.
+        </p>
+
+        <p>
+            I hope you never lose your curiosity, your kindness,
+            and the light that makes you who you are.
+        </p>
+
+        <p>
+            May you find beautiful places, meet wonderful people,
+            and have countless reasons to smile.
+        </p>
+
+        <p>
+            And whenever the world feels too big, remember:
+            even the smallest stars can shine in the darkest sky.
+        </p>
+
+    </div>
+
+    <div class="final-signature">
+        <h2>Happy Birthday!</h2>
+        <p>With warmest wishes, always.</p>
+    </div>
+
+</div>
+    </div>
+
+</section>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

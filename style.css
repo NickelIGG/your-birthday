@@ -1,0 +1,733 @@
+
+/* =================================
+   GENERAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+    background: #11152b;
+}
+
+/* Каждая сцена занимает весь экран */
+
+.page {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    scroll-snap-align: start;
+    overflow: hidden;
+}
+
+body {
+    scroll-snap-type: y mandatory;
+}
+
+html {
+    scroll-snap-type: y mandatory;
+}
+
+
+/* =================================
+   PAGE 1 — SNOW
+================================= */
+
+.snow-page {
+    background:
+        linear-gradient(
+            rgba(24, 16, 49, 0.25),
+            rgba(24, 16, 49, 0.45)
+        ),
+        url("assets/images/snow.png");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.snow-content {
+    text-align: center;
+    width: 100%;
+    padding: 20px;
+    color: #fff0d6;
+}
+
+.snow-content h1 {
+    font-size: clamp(32px, 8vw, 65px);
+    font-weight: normal;
+    text-shadow: 0 0 20px #ffcf91;
+}
+
+/* Звук */
+
+.sound-button {
+    position: absolute;
+    top: 25px;
+    right: 20px;
+
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 30px;
+
+    color: white;
+    font-size: 22px;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+/* Подсказка прокрутки */
+
+.scroll-hint {
+    position: absolute;
+    bottom: 20px;
+    color: white;
+    font-size: 30px;
+    opacity: 0.8;
+    animation: floating 2s infinite;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(8px);
+    }
+}
+
+
+/* =================================
+   PAGE 2 — SEA AND MEMORIES
+================================= */
+
+.sea-page {
+    background-image:
+        linear-gradient(
+            rgba(5, 10, 40, 0.15),
+            rgba(5, 10, 40, 0.15)
+        ),
+        url("assets/images/sea.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.sea-page h2 {
+    color: #fff0d6;
+    font-size: 35px;
+    font-weight: normal;
+    text-shadow: 0 0 12px #fff;
+}
+
+/* Карта воспоминаний */
+
+.memory-map {
+    width: 100%;
+    max-width: 700px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Карточки фотографий */
+
+
+/* Карточки воспоминаний */
+
+.memory-card {
+    width: 28%;
+    min-width: 90px;
+    max-width: 180px;
+
+    padding: 8px;
+    background: rgba(10, 30, 75, 0.65);
+
+    border: 1px solid rgba(115, 245, 255, 0.55);
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 12px rgba(0, 220, 255, 0.25),
+        0 0 25px rgba(0, 180, 255, 0.15);
+
+    cursor: pointer;
+    transition: box-shadow 0.3s, filter 0.3s;
+}
+
+.memory-card:nth-child(1) {
+    transform: rotate(-7deg);
+}
+
+.memory-card:nth-child(2) {
+    transform: translateY(-20px) rotate(4deg);
+}
+
+.memory-card:nth-child(3) {
+    transform: rotate(-3deg);
+}
+
+.memory-card:hover {
+    filter: brightness(1.25);
+    box-shadow:
+        0 0 18px rgba(115, 245, 255, 0.7),
+        0 0 35px rgba(0, 200, 255, 0.4);
+}
+
+.memory-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    border-radius: 7px;
+}
+
+.memory-card span {
+    display: block;
+    padding: 8px 0 3px;
+
+    color: #d7faff;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-align: center;
+    text-shadow: 0 0 8px rgba(100, 240, 255, 0.6);
+}
+
+/* =================================
+   MEMORY POPUP
+================================= */
+
+.memory-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(8, 12, 29, 0.8);
+    backdrop-filter: blur(8px);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    z-index: 100;
+}
+
+.memory-overlay.active {
+    display: flex;
+}
+
+
+.memory-window {
+    position: relative;
+
+    width: 100%;
+    max-width: 420px;
+    max-height: 85vh;
+    overflow-y: auto;
+
+    padding: 22px;
+    border-radius: 18px;
+
+    background: linear-gradient(
+        145deg,
+        #fff4df,
+        #ead9bd
+    );
+
+    border: 1px solid rgba(255, 226, 170, 0.9);
+
+    box-shadow:
+        0 0 25px rgba(255, 220, 160, 0.25),
+        0 0 60px rgba(100, 210, 255, 0.15);
+
+    text-align: center;
+}
+
+.memory-window img {
+    width: 100%;
+    max-height: 55vh;
+    object-fit: contain;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 4px 18px rgba(50, 35, 20, 0.2);
+}
+
+.memory-window p {
+    margin-top: 20px;
+
+    color: #594638;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.close-button {
+    position: absolute;
+    right: 10px;
+    top: 5px;
+
+    background: transparent;
+    border: none;
+
+    font-size: 30px;
+    color: #594638;
+    cursor: pointer;
+}
+
+
+/* =================================
+   PAGE 3 — ROSE GARDEN
+================================= */
+
+.garden-page {
+    background:
+        linear-gradient(
+            rgba(5, 8, 28, 0.2),
+            rgba(5, 8, 28, 0.4)
+        ),
+        url("assets/images/garden.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.final-content {
+    text-align: center;
+    padding: 25px;
+    max-width: 500px;
+    color: #ffe6bc;
+}
+
+.final-content h2 {
+    font-size: clamp(35px, 9vw, 60px);
+    font-weight: normal;
+    text-shadow: 0 0 15px #f4c68c;
+}
+
+.final-wish {
+    margin-top: 25px;
+    font-size: 19px;
+    line-height: 1.8;
+    text-shadow: 0 0 10px #000;
+}
+
+
+/* =================================
+   MOBILE ADAPTATION
+================================= */
+
+@media (max-width: 600px) {
+
+    .memory-map {
+        gap: 10px;
+    }
+
+    .memory-card {
+        width: 29%;
+        min-width: 0;
+        padding: 5px;
+    }
+
+    .memory-card span {
+        font-size: 10px;
+    }
+
+    .sea-page {
+        gap: 25px;
+    }
+
+    .memory-window {
+        padding: 15px;
+    }
+
+    .memory-window p {
+        font-size: 15px;
+    }
+}
+/* TWO LITTLE TRAVELERS */
+
+.moths {
+    display: block;
+
+    width: min(65%, 320px);
+    height: auto;
+
+    margin: 20px auto 0;
+
+    animation: mothsFloat 3s ease-in-out infinite;
+}
+
+@keyframes mothsFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+/* ===== BIRTHDAY TITLE ===== */
+
+.snow-content h1 {
+    font-family: Georgia, serif;
+
+    font-size: clamp(28px, 5vw, 54px);
+    font-weight: 400;
+
+    color: #fff0d2;
+
+    text-align: center;
+    letter-spacing: 1px;
+
+    text-shadow:
+        0 0 10px rgba(255, 224, 170, 0.6),
+        0 0 25px rgba(255, 201, 130, 0.35);
+
+    animation: titleAppear 2s ease both;
+}
+
+@keyframes titleAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* ===== CONFETTI ANIMATION ===== */
+
+.moths-wrap {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.confetti-layer {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.confetti {
+    position: absolute;
+
+    left: 50%;
+    top: 20%;
+
+    width: 7px;
+    height: 11px;
+
+    background: var(--color);
+
+    border-radius: 2px;
+
+    animation: confettiBurst 1.8s ease-out forwards;
+}
+
+@keyframes confettiBurst {
+
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(var(--move-x), var(--move-y))
+            rotate(var(--rotation))
+            scale(0.5);
+    }
+
+}
+/* ===== WINTER EFFECTS ===== */
+
+.winter-effects {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.snowflake {
+    position: absolute;
+    top: -15px;
+    color: #fff;
+    opacity: 0.7;
+    animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+    from {
+        transform: translateY(-20px) translateX(0);
+    }
+
+    to {
+        transform: translateY(110vh) translateX(35px);
+    }
+}
+
+.star {
+    position: absolute;
+    color: #fff0c9;
+    font-size: 8px;
+    animation: starTwinkle 2s ease-in-out infinite alternate;
+}
+
+@keyframes starTwinkle {
+    from {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+/* Снег и звёзды не должны перекрывать персонажей */
+
+.snow-content,
+.sound-button {
+    position: relative;
+    z-index: 2;
+}
+
+.sound-button {
+    position: absolute;
+}
+/* ТРЕТЬЯ СТРАНИЦА — ФИНАЛЬНОЕ ПОЗДРАВЛЕНИЕ */
+
+.garden-page {
+    background-image: url("assets/images/garden.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.final-content {
+    width: min(88%, 520px);
+    margin-left: auto;
+    margin-right: 5%;
+    padding: 32px 28px;
+
+    transform: translateY(-75px);
+
+    background: rgba(25, 23, 45, 0.72);
+    backdrop-filter: blur(8px);
+
+    border: 1px solid rgba(255, 225, 175, 0.65);
+    border-radius: 8px;
+
+    box-shadow:
+        0 0 25px rgba(255, 218, 160, 0.2),
+        inset 0 0 20px rgba(255, 235, 200, 0.08);
+
+    color: #fff1dc;
+    text-align: center;
+}
+
+.final-content h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 5vw, 36px);
+    font-weight: normal;
+    color: #ffe2aa;
+    margin-bottom: 25px;
+}
+
+.final-message {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.final-message p {
+    margin-bottom: 17px;
+}
+
+.final-signature h2 {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: normal;
+    color: #ffe2aa;
+    margin-top: 25px;
+}
+
+.final-signature p {
+    font-family: Georgia, serif;
+    font-style: italic;
+    margin-top: 10px;
+    font-size: 15px;
+}
+.final-signature p {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 16px;
+    color: #fff0dc;
+}
+@media (max-width: 600px) {
+    .final-content {
+        width: 88%;
+        margin: 0 auto;
+        padding: 24px 20px;
+    }
+
+    .final-message {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .final-message p {
+        margin-bottom: 12px;
+    }
+}
+/* Уменьшаем финальное письмо */
+
+.final-content {
+    width: min(78%, 440px);
+    padding: 22px 24px;
+    transform: translateY(-85px);
+}
+
+.final-content h1 {
+    font-size: 30px;
+    margin-bottom: 16px;
+}
+
+.final-message {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.final-message p {
+    margin-bottom: 11px;
+}
+
+.final-signature h2 {
+    font-size: 21px;
+    margin-top: 16px;
+}
+
+.final-signature p {
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+/* Телефоны */
+
+@media (max-width: 600px) {
+    .final-content {
+        width: 84%;
+        padding: 18px 16px;
+        transform: translateY(-65px);
+    }
+
+    .final-content h1 {
+        font-size: 25px;
+    }
+
+    .final-message {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+}
+.final-content {
+    width: min(68%, 350px);
+    padding: 16px 18px;
+    transform: translateY(-90px);
+}
+
+.final-content h1 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.final-message {
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.final-message p {
+    margin-bottom: 8px;
+}
+
+.final-signature h2 {
+    font-size: 19px;
+    margin-top: 12px;
+}
+
+.final-signature p {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+@media (max-width: 600px) {
+    .final-content {
+        width: 76%;
+        padding: 14px;
+        transform: translateY(-65px);
+    }
+
+    .final-message {
+        font-size: 11px;
+    }
+}
+/* Убираем подложку письма */
+
+.final-content {
+    background: transparent;
+    backdrop-filter: none;
+    border: none;
+    box-shadow: none;
+
+    color: #543522;
+    text-shadow: none;
+}
+
+.final-content h1 {
+    color: #75421f;
+}
+
+.final-message {
+    color: #493020;
+}
+
+.final-signature h2 {
+    color: #9b592d;
+}
+
+.final-signature p {
+    color: #754b32;
+}
